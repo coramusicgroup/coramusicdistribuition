@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SoundVault Pro • Distribuidora Musical</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #000;
+      --text: #fff;
+      --accent: #3ea2db;
+      --card-bg: #121212;
+      --border: #333;
+      --success: #4caf50;
+      --warning: #ff9800;
+      --error: #f44336;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0 25px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), #7abaff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #aaa;
+      font-size: 1.15rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 10px;
+      font-size: 16px;
+      border: 1px solid var(--border);
+      background: #1e1e1e;
+      color: white;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #777;
+    }
+
+    input:focus, button:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+    }
+
+    button {
+      background: var(--accent);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      font-size: 17px;
+    }
+
+    button:hover {
+      background: #2d8fc0;
+      transform: translateY(-2px);
+    }
+
+    button.secondary {
+      background: #333;
+      color: white;
+    }
+
+    button.secondary:hover {
+      background: #444;
+    }
+
+    button.outline {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .release-card {
+      background: rgba(30, 30, 30, 0.7);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 16px 0;
+      border: 1px solid #2a2a2a;
+      display: flex;
+      gap: 20px;
+    }
+
+    .cover-placeholder {
+      width: 120px;
+      height: 120px;
+      background: #222;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      font-size: 36px;
+    }
+
+    .cover-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .release-info {
+      flex: 1;
+    }
+
+    .release-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .release-meta {
+      color: #aaa;
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+
+    .tracks-list {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .track-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .track-title {
+      flex: 1;
+    }
+
+    .track-actions a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 12px;
+      font-weight: bold;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      background: #222;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: #000;
+      font-weight: bold;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .release-card {
+        flex-direction: column;
+      }
+      .cover-img, .cover-placeholder {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1><i class="fas fa-compact-disc"></i> SoundVault Pro</h1>
+    <p>Distribua, gerencie e proteja sua música como um profissional</p>
+  </header>
+
+  <!-- Autenticação -->
+  <div id="authSection" class="card">
+    <h2><i class="fas fa-user-lock"></i> Acesse sua conta</h2>
+    <div style="max-width: 450px; margin: 0 auto;">
+      <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" />
+      <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+      <button onclick="signUp()"><i class="fas fa-user-plus"></i> Criar Conta</button>
+      <button class="secondary" onclick="signIn()"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+      <button class="outline" onclick="sendPasswordReset()"><i class="fas fa-key"></i> Esqueci minha senha</button>
+    </div>
+    <p id="authMessage" style="text-align: center; min-height: 24px; margin-top: 12px;"></p>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden">
+    <div class="user-bar">
+      <h2><i class="fas fa-music"></i> Meus Lançamentos</h2>
+      <button class="secondary" onclick="signOut()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('upload')">📤 Novo Lançamento</div>
+      <div class="tab" onclick="showTab('library')">📀 Minha Biblioteca</div>
+    </div>
+
+    <!-- Upload de Lançamento -->
+    <div id="uploadTab" class="card">
+      <h3><i class="fas fa-cloud-upload-alt"></i> Enviar Novo Lançamento</h3>
+      <div class="form-grid">
+        <input type="text" id="releaseTitle" placeholder="Título do álbum ou single *" required />
+        <input type="text" id="primaryArtist" placeholder="Artista principal *" required />
+        <select id="releaseType">
+          <option value="single">Single</option>
+          <option value="ep">EP</option>
+          <option value="album">Álbum</option>
+        </select>
+        <input type="number" id="releaseYear" placeholder="Ano de lançamento" min="1900" max="2030" />
+      </div>
+      <input type="text" id="genre" placeholder="Gênero (ex: Pop, Rock, Eletrônica)" />
+      <input type="text" id="isrc" placeholder="Código ISRC (opcional)" />
+      <input type="file" id="coverImage" accept="image/*" placeholder="Capa do álbum (recomendado: 3000x3000 px)" />
+      <button class="outline" onclick="addTrackField()"><i class="fas fa-plus"></i> Adicionar Faixa</button>
+      <div id="tracksContainer"></div>
+      <button onclick="submitRelease()"><i class="fas fa-rocket"></i> Enviar para Distribuição</button>
+    </div>
+
+    <!-- Biblioteca -->
+    <div id="libraryTab" class="card hidden">
+      <h3><i class="fas fa-list"></i> Todos os Lançamentos</h3>
+      <div id="releasesList">Carregando...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+
+<script>
+  // 🔑 SUBSTITUA PELO SEU CONFIG DO FIREBASE
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abc123xyz"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const storage = firebase.storage();
+
+  let trackCount = 0;
+
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      loadReleases(user.uid);
+    } else {
+      document.getElementById('authSection').classList.remove('hidden');
+      document.getElementById('dashboard').classList.add('hidden');
+    }
+  });
+
+  // Autenticação
+  async function signUp() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    if (!email || !password || password.length < 6) return showMessage("Preencha e-mail e senha (mín. 6 caracteres).", true);
+    try {
+      await auth.createUserWithEmailAndPassword(email, password);
+      showMessage("Conta criada! Bem-vindo ao SoundVault Pro.", false);
+    } catch (error) {
+      showMessage("Erro: " + error.message, true);
+    }
+  }
+
+  async function signIn() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    if (!email || !password) return showMessage("Preencha e-mail e senha.", true);
+    try {
+      await auth.signInWithEmailAndPassword(email, password);
+    } catch (error) {
+      showMessage("Erro: " + error.message, true);
+    }
+  }
+
+  async function sendPasswordReset() {
+    const email = document.getElementById('email').value;
+    if (!email) return showMessage("Digite seu e-mail.", true);
+    try {
+      await auth.sendPasswordResetEmail(email);
+      showMessage("E-mail de recuperação enviado!", false);
+    } catch (error) {
+      showMessage("Erro: " + error.message, true);
+    }
+  }
+
+  function signOut() { auth.signOut(); }
+
+  // Tabs
+  function showTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('uploadTab').classList.toggle('hidden', tab !== 'upload');
+    document.getElementById('libraryTab').classList.toggle('hidden', tab !== 'library');
+  }
+
+  // Upload
+  function addTrackField() {
+    trackCount++;
+    const container = document.getElementById('tracksContainer');
+    const div = document.createElement('div');
+    div.innerHTML = `
+      <h4>Faixa ${trackCount}</h4>
+      <input type="text" placeholder="Título da faixa *" data-id="${trackCount}" class="track-title-input" required />
+      <input type="file" accept="audio/*" data-id="${trackCount}" class="track-file-input" required />
+    `;
+    container.appendChild(div);
+  }
+
+  async function submitRelease() {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const title = document.getElementById('releaseTitle').value.trim();
+    const artist = document.getElementById('primaryArtist').value.trim();
+    if (!title || !artist) return alert("Título e artista são obrigatórios.");
+
+    const tracksContainer = document.getElementById('tracksContainer');
+    const trackInputs = tracksContainer.querySelectorAll('.track-title-input');
+    const fileInputs = tracksContainer.querySelectorAll('.track-file-input');
+
+    if (trackInputs.length === 0) return alert("Adicione pelo menos uma faixa.");
+
+    const tracksData = [];
+    for (let i = 0; i < trackInputs.length; i++) {
+      const title = trackInputs[i].value.trim();
+      const file = fileInputs[i].files[0];
+      if (!title || !file) return alert("Preencha todas as faixas.");
+      tracksData.push({ title, file });
+    }
+
+    try {
+      // Upload da capa (se houver)
+      let coverURL = null;
+      const coverFile = document.getElementById('coverImage').files[0];
+      if (coverFile) {
+        const coverPath = `covers/${user.uid}/${Date.now()}_${coverFile.name}`;
+        const coverRef = storage.ref(coverPath);
+        await coverRef.put(coverFile);
+        coverURL = await coverRef.getDownloadURL();
+      }
+
+      // Upload de cada faixa
+      const uploadedTracks = [];
+      for (const t of tracksData) {
+        const filePath = `tracks/${user.uid}/${Date.now()}_${t.file.name}`;
+        const fileRef = storage.ref(filePath);
+        await fileRef.put(t.file);
+        const url = await fileRef.getDownloadURL();
+        uploadedTracks.push({ title: t.title, url });
+      }
+
+      // Salvar lançamento
+      await db.collection('releases').add({
+        title,
+        artist,
+        type: document.getElementById('releaseType').value,
+        year: parseInt(document.getElementById('releaseYear').value) || null,
+        genre: document.getElementById('genre').value || null,
+        isrc: document.getElementById('isrc').value || null,
+        coverURL,
+        tracks: uploadedTracks,
+        userId: user.uid,
+        status: 'ready', // ready, distributed, etc.
+        uploadedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        downloadCount: 0
+      });
+
+      alert("✅ Lançamento enviado com sucesso!\nPronto para distribuição.");
+      loadReleases(user.uid);
+      resetForm();
+    } catch (error) {
+      alert("❌ Erro ao enviar: " + error.message);
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('releaseTitle').value = '';
+    document.getElementById('primaryArtist').value = '';
+    document.getElementById('coverImage').value = '';
+    document.getElementById('tracksContainer').innerHTML = '';
+    trackCount = 0;
+  }
+
+  // Carregar lançamentos
+  async function loadReleases(userId) {
+    const list = document.getElementById('releasesList');
+    list.innerHTML = '<p>Carregando...</p>';
+
+    try {
+      const snapshot = await db
+        .collection('releases')
+        .where('userId', '==', userId)
+        .orderBy('uploadedAt', 'desc')
+        .get();
+
+      if (snapshot.empty) {
+        list.innerHTML = '<p>Nenhum lançamento encontrado.</p>';
+        return;
+      }
+
+      let html = '';
+      snapshot.forEach(doc => {
+        const r = doc.data();
+        const cover = r.coverURL ? 
+          `<img src="${r.coverURL}" class="cover-img" alt="Capa">` : 
+          `<div class="cover-placeholder"><i class="fas fa-image"></i></div>`;
+
+        let tracksHtml = '';
+        r.tracks.forEach((track, i) => {
+          tracksHtml += `
+            <div class="track-item">
+              <div class="track-title">${i + 1}. ${escapeHtml(track.title)}</div>
+              <div class="track-actions">
+                <audio controls src="${track.url}" style="width:0;height:0;visibility:hidden;"></audio>
+                <a href="${track.url}" download="${escapeHtml(track.title)}.mp3">Baixar</a>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="release-card">
+            ${cover}
+            <div class="release-info">
+              <h3>${escapeHtml(r.title)}</h3>
+              <div class="release-meta">Artista: ${escapeHtml(r.artist)}</div>
+              <div class="release-meta">${r.type === 'single' ? 'Single' : r.type === 'ep' ? 'EP' : 'Álbum'} • ${r.year || 'Ano não informado'}</div>
+              ${r.genre ? `<div class="release-meta">Gênero: ${escapeHtml(r.genre)}</div>` : ''}
+              ${r.isrc ? `<div class="release-meta">ISRC: ${escapeHtml(r.isrc)}</div>` : ''}
+              <div class="tracks-list">
+                ${tracksHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+    } catch (error) {
+      list.innerHTML = `<p style="color:var(--error);">Erro: ${error.message}</p>`;
+    }
+  }
+
+  function showMessage(text, isError = false) {
+    const el = document.getElementById('authMessage');
+    el.textContent = text;
+    el.style.color = isError ? 'var(--error)' : 'var(--success)';
+  }
+
+  function escapeHtml(text) {
+    const map = { '&': '&amp;', '<': '<', '>': '>', '"': '&quot;', "'": '&#039;' };
+    return text?.replace(/[&<>"']/g, m => map[m]) || '';
+  }
+</script>
+
+</body>
+</html>
